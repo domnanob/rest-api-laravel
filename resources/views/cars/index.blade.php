@@ -1,7 +1,7 @@
 <x-layout>
     <div class="row">
         <div class="col">
-            <a href="" class="btn btn-primary">Létrehozás</a>
+            <a href="{{ route("cica") }}" class="btn btn-primary">Létrehozás</a>
             <table class="table">
                 <thead>
                     <th>ID</th>
@@ -20,8 +20,8 @@
                                 <td>{{ $car->szin }}</td>
                                 <td>
                                     <a class="btn btn-success" href="{{ route("cars.show", ['car'=> $car]) }}">Megnyit</a>
-                                    <a class="btn btn-warning" href="">Módisítás</a>
-                                    <form action="" method="POST">
+                                    <a class="btn btn-warning" href="{{ route("cars.update", ["car"=>$car]) }}">Módisítás</a>
+                                    <form action="{{ route('cars.delete', ["car" => $car]) }}" method="POST">
                                         @csrf()
                                         @method("DELETE")
                                         <button type="submit" class="btn btn-danger">Törlés</button>

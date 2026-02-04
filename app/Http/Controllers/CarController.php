@@ -17,6 +17,12 @@ class CarController extends Controller
             "cars" => Car::all()
         ]);
     }
+    public function create_view() {
+        return view("cars.create");
+    }
+    public function update_view(Car $car) {
+        return view("cars.update", ["car" => $car]);
+    }
 
     /**
      * Store a newly created resource in storage.
@@ -24,6 +30,13 @@ class CarController extends Controller
     public function store(Request $request)
     {
         //
+        $request->validate([
+            "rendszam" => "required|max:10",
+            "fogyasztas" => "required",
+            "szin" => "required"
+        ]);
+        $car = Car::create($request->except(["_token"]));
+        return redirect()->route("cars");
     }
 
     /**
@@ -41,7 +54,9 @@ class CarController extends Controller
      */
     public function update(Request $request, car $car)
     {
-        //
+        $car->update($request->except(["_token"]));
+
+        return redirect()->route("cars");
     }
 
     /**
@@ -50,5 +65,7 @@ class CarController extends Controller
     public function destroy(car $car)
     {
         //
+        $car->delete();
+        return redirect()->route("cars");
     }
 }
