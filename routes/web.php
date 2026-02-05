@@ -19,5 +19,3 @@ Route::group([
     Route::get('/update/{car}', "update_view")->name("cars.update");
     Route::put('/update/{car}', "update")->name("cars.update");
 });
-
-Route::get('/', [CarController::class, "cars"])->name("cars");

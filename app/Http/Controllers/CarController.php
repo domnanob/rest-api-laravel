@@ -55,7 +55,6 @@ class CarController extends Controller
     public function update(Request $request, car $car)
     {
         $car->update($request->except(["_token"]));
-
         return redirect()->route("cars");
     }
 
@@ -67,5 +66,29 @@ class CarController extends Controller
         //
         $car->delete();
         return redirect()->route("cars");
+    }
+    
+    public function apiGet() {
+        $cars = Car::all();
+        return response()->json($cars);
+    }
+
+    public function apiCreate(Request $request) {
+        $request->validate([
+            "rendszam" => "required|max:10",
+            "fogyasztas" => "required",
+            "szin" => "required"
+        ]);
+        $car = Car::create($request->all());
+        return response()->json($car, 201);
+    }
+    public function apiUpdate(Car $car, Request $request) {
+        $car->update($request->all());
+        $car->save();
+        return response()->json($car, 202);
+    }
+     public function apiDelete(Car $car) {
+        $car->delete();
+        return response()->json("", 204);
     }
 }
