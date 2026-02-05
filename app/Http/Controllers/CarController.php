@@ -63,7 +63,6 @@ class CarController extends Controller
      */
     public function destroy(car $car)
     {
-        //
         $car->delete();
         return redirect()->route("cars");
     }

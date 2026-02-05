@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('rendszam');
             $table->double('fogyasztas');
             $table->string('szin');
+            $table->string("marka")->nullable();
         });
     }
 

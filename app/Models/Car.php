@@ -12,7 +12,12 @@ class Car extends Model
     protected $fillable = [
         "rendszam",
         "fogyasztas",
-        "szin"
+        "szin",
+        "marka"
     ];
-     public $timestamps = false;
+    public $timestamps = false;
+
+    public function purchases() {
+        return $this->hasMany(Purchase::class, "car_id", "id");
+    }
 }

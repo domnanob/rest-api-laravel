@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Car;
+use App\Models\Purchase;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -16,10 +18,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        //Car::factory()->count(5);
+        //csinál 10 autót amelyik mindegyikéhez készít 5 eladást.
+        Car::factory(10)->create()->each(function ($car) {
+            $purchases = Purchase::factory(5)->make();
+            $car->purchases()->saveMany($purchases);
+        });
     }
 }
